@@ -1,0 +1,3 @@
+# 资料文件原样保存，不转换行尾
+public/** -text
+public/t/** -diff

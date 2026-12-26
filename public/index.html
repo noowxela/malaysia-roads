@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>马来西亚路名</title>
+<meta name="description" content="查全马有名字的路和大道，看大道的起点、终点、收费站和过路费。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="./style.css"></head><body>
+<main id="map"><canvas id="cv" tabindex="0" aria-label="马来西亚道路地图。拖动移动，滚轮或双指缩放，点一条路看名字"></canvas>
+<div id="zoom"><button id="zin" type="button" aria-label="放大">+</button><button id="zout" type="button" aria-label="缩小">−</button><button id="zall" type="button">全马</button></div>
+<button id="ztol" type="button" aria-pressed="true"><i></i>收费站</button>
+<button id="zend" type="button" aria-pressed="true"><i></i>起点终点</button>
+<div id="tip" hidden></div><p id="load" role="status">正在载入道路… <span id="pct"></span></p></main>
+<aside id="panel">
+<header><h1>马来西亚路名</h1><p id="sum">全马的路和大道，还有车子的过路费</p>
+<nav role="tablist"><button id="t-road" role="tab" type="button">路名</button><button id="t-toll" role="tab" type="button">大道和收费</button></nav></header>
+<section id="road" role="tabpanel" aria-labelledby="t-road">
+<form id="f" role="search"><input id="q" type="search" placeholder="搜路名、花园或地区，例如 Jalan Meru" aria-label="搜路名" autocomplete="off" spellcheck="false">
+<div class="row"><select id="fw" aria-label="州属"><option value="">全马</option></select><select id="fd" aria-label="县" disabled><option value="">全部县</option></select><select id="ft" aria-label="种类"><option value="">全部种类</option></select><select id="fs" aria-label="排序"><option value="az">按字母</option><option value="km">最长的先</option></select></div></form>
+<div id="one" hidden aria-live="polite"></div><p id="cnt"></p><ul id="list"></ul><button id="more" type="button" hidden>再看 100 条</button></section>
+<section id="toll" role="tabpanel" aria-labelledby="t-toll" hidden><div id="hw"></div></section>
+<footer><p>道路来自 OpenStreetMap（Overture Maps 2026-12-16 版），© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL）。地图上没人登记名字的路不在里面，新花园可能会漏。</p></footer>
+</aside>
+<script src="./app.js"></script></body></html>
