@@ -37,3 +37,4 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 - [Search road names](./search-roads.md) covers typing a road name, the filtered list, and opening a result.
 - [State, district, type and sort filters](./filters.md) covers the 州属, 县, 种类 and 排序 selects.
 - [Expressways, tolls and map toggles](./expressways-and-tolls.md) covers the 大道和收费 tab, toll and endpoint toggles, and zoom.
+- [Trip toll calculator](./trip-toll.md) covers the 算过路费 tab: pick two places, get the route and the total toll.

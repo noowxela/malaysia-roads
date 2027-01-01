@@ -18,3 +18,5 @@ jobs:
           node-version: 24
       - name: Check public/ references, JS syntax and JSON
         run: node scripts/check-static.mjs
+      - name: Check toll results on known trips
+        run: node scripts/check-trips.mjs
