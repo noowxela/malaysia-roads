@@ -35,7 +35,7 @@ function render(){if(!M)return;buf.width=cv.width;buf.height=cv.height;const c=b
  for(let k=5;k>=0;k--){c.beginPath();if((!near||miss)&&M.ov[k])path(c,M.ov[k]);if(k<5)for(const b of bs[k])path(c,b);for(const r of by[k])path(c,r.l);if(!near&&k===3)c.globalAlpha=S<.004?.35:.7;c.strokeStyle=col[k];c.lineWidth=lw[k](1);c.stroke();c.globalAlpha=1}
  c.strokeStyle=css.edge;if(S>=.006){c.setLineDash([5,4]);c.lineWidth=1;for(const [i,d]of M.ug.entries())if(vis(M.ub[i])){c.beginPath();path(c,d);c.stroke()}c.setLineDash([])}if(S<.02){c.lineWidth=1.2;for(const d of M.sg){c.beginPath();path(c,d);c.stroke()}}
  // 选中
- const hi=sel?sel.l||[]:hw?M.ex[hw.e].l:null;
+ const hi=tab==='trip'?tr&&tr.line?[tr.line]:null:sel?sel.l||[]:hw?M.ex[hw.e].l:null;
  if(hi){c.beginPath();path(c,hi);c.strokeStyle='#111';c.lineWidth=sel?10:7;c.stroke();c.strokeStyle='#ffcb05';c.lineWidth=sel?6:4;c.stroke()}
  labels(c,by);bv={S,CX,CY};paint()}
 const FF='Overpass,"PingFang SC","Noto Sans SC",sans-serif';
@@ -43,16 +43,17 @@ const sqr=(c,x,y)=>{c.fillStyle='#111';c.strokeStyle='#fff';c.lineWidth=2.5;c.be
 function labels(c,by){const used=[],hit=(x,y,w,h)=>{for(const u of used)if(x<u[2]&&x+w>u[0]&&y<u[3]&&y+h>u[1])return true;used.push([x,y,x+w,y+h]);return false};
  c.textAlign='center';c.textBaseline='middle';
  const plate=(x,y,t,bg,fg,force)=>{c.font='800 13px '+FF;const w=c.measureText(t).width+12;if(hit(x-w/2,y-11,w,22)&&!force)return;c.fillStyle=bg;c.beginPath();c.roundRect(x-w/2,y-11,w,22,4);c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke();c.fillStyle=fg;c.fillText(t,x,y+1.5)};
- if(hw&&!sel){if(showE)for(const p of EP)if(p.e===hw.e){const x=px(p.x),y=py(p.y);if(x>-60&&x<W+60&&y>-20&&y<H+20){sqr(c,x,y);c.font='800 13px '+FF;const w=c.measureText(et(p)).width/2+10;plate(Math.max(w,Math.min(W-w,x)),y>H-34?y-22:y+22,et(p),'#111','#fff',true)}}
+ if(tab==='trip')tripLabels(c,plate);
+ if(tab!=='trip'&&hw&&!sel){if(showE)for(const p of EP)if(p.e===hw.e){const x=px(p.x),y=py(p.y);if(x>-60&&x<W+60&&y>-20&&y<H+20){sqr(c,x,y);c.font='800 13px '+FF;const w=c.measureText(et(p)).width/2+10;plate(Math.max(w,Math.min(W-w,x)),y>H-34?y-22:y+22,et(p),'#111','#fff',true)}}
   for(const p of plazas(hw).sort((a,b)=>!!b.on-!!a.on)){const x=px(p.x),y=py(p.y);if(x>-60&&x<W+60&&y>0&&y<H){c.fillStyle='#fff';c.strokeStyle='#111';c.lineWidth=2;c.beginPath();c.arc(x,y,5,0,7);c.fill();c.stroke();plate(x,y-18,p.on?(p.on===1?'进 ':'出 ')+p.n:p.r==null?p.n:p.n+' '+rm(p.r),p.on?'#ffcb05':css.green,p.on?'#111':'#fff',p.on)}}}
  const sq=(x,y,r)=>{c.fillStyle='#111';c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.rect(x-r,y-r,2*r,2*r);c.fill();c.stroke()};
- let eon=[];if(showE&&!(hw&&!sel)){const on=eon=EP.filter(p=>{const x=px(p.x),y=py(p.y);return x>-60&&x<W+60&&y>-20&&y<H+20});const q=S<.004?2:S<.02?3:4.5;for(const p of on){const x=px(p.x),y=py(p.y);sq(x,y,q);if(S>=.02)used.push([x-q,y-q,x+q,y+q])}}
- if(showT&&!(hw&&!sel)){const rr=S<.004?2.2:S<.012?3.5:5.5,on=TP.filter(p=>{const x=px(p.x),y=py(p.y);return x>-60&&x<W+60&&y>-10&&y<H+20});for(const p of on){const x=px(p.x),y=py(p.y);c.beginPath();c.arc(x,y,rr,0,7);c.fillStyle='#e4002b';c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke();if(S>=.02)used.push([x-rr,y-rr,x+rr,y+rr])}
+ let eon=[];if(showE&&!busy()){const on=eon=EP.filter(p=>{const x=px(p.x),y=py(p.y);return x>-60&&x<W+60&&y>-20&&y<H+20});const q=S<.004?2:S<.02?3:4.5;for(const p of on){const x=px(p.x),y=py(p.y);sq(x,y,q);if(S>=.02)used.push([x-q,y-q,x+q,y+q])}}
+ if(showT&&!busy()){const rr=S<.004?2.2:S<.012?3.5:5.5,on=TP.filter(p=>{const x=px(p.x),y=py(p.y);return x>-60&&x<W+60&&y>-10&&y<H+20});for(const p of on){const x=px(p.x),y=py(p.y);c.beginPath();c.arc(x,y,rr,0,7);c.fillStyle='#e4002b';c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke();if(S>=.02)used.push([x-rr,y-rr,x+rr,y+rr])}
   if(S>=.02)for(const p of on)plate(px(p.x),py(p.y)-19,p.n+(S>=.035||p.r.length?'  '+tp(p):''),css.green,'#fff')}
  if(S>=.05)for(const p of eon)plate(px(p.x),py(p.y)+20,p.e+' '+et(p),'#111','#fff');
  if(sel&&sel.m){const m=sel.m;const x=px(m[0]),y=py(m[1]);if(x>0&&x<W&&y>0&&y<H)plate(x,y-20,sel.n,css.blue,'#fff',true)}
  {const big=S<.013,L=big?M.states.map((d,i)=>[d[1],M.sl[i]]):S<.09?M.units.map((u,i)=>[uname(i),M.ub[i]]):[];c.font='600 '+(big&&W>600?16:14)+'px '+FF;for(const [t,b]of L){const x=px((b[0]+b[2])/2),y=py((b[1]+b[3])/2);if(x<0||x>W||y<0||y>H)continue;const w=c.measureText(t).width;if(hit(x-w/2,y-10,w,20))continue;c.lineWidth=4;c.strokeStyle=css.halo;c.strokeText(t,x,y);c.fillStyle=css.ink;c.fillText(t,x,y)}}
- for(const h of T.h){if(hw&&h!==hw)continue;if(S<.004&&!hw&&h.reg==='klang')continue;const x0=M.ex[h.e];let best=null;for(const l of x0.l){const i=(l.length>>2)*2,x=px(l[i]),y=py(l[i+1]);if(x>20&&x<W-20&&y>20&&y<H-20&&(!best||l.length>best[2]))best=[x,y,l.length]}if(best){c.font='800 12px '+FF;const w=c.measureText(h.e).width+10;if(hit(best[0]-w/2,best[1]-9,w,18))continue;c.fillStyle='#ffcb05';c.beginPath();c.roundRect(best[0]-w/2,best[1]-9,w,18,3);c.fill();c.fillStyle='#111';c.fillText(h.e,best[0],best[1]+1)}}
+ for(const h of T.h){if(tab!=='trip'&&hw&&h!==hw)continue;if(S<.004&&(tab==='trip'||!hw)&&h.reg==='klang')continue;const x0=M.ex[h.e];let best=null;for(const l of x0.l){const i=(l.length>>2)*2,x=px(l[i]),y=py(l[i+1]);if(x>20&&x<W-20&&y>20&&y<H-20&&(!best||l.length>best[2]))best=[x,y,l.length]}if(best){c.font='800 12px '+FF;const w=c.measureText(h.e).width+10;if(hit(best[0]-w/2,best[1]-9,w,18))continue;c.fillStyle='#ffcb05';c.beginPath();c.roundRect(best[0]-w/2,best[1]-9,w,18,3);c.fill();c.fillStyle='#111';c.fillText(h.e,best[0],best[1]+1)}}
  if(S<NEAR)return;const lim=S<.03?0:S<.08?2:S<.16?3:S<.3?4:5;c.font='600 13px '+FF;c.lineWidth=3.5;c.strokeStyle=css.halo;c.fillStyle=css.ink;let n=0;
  for(let k=0;k<=lim;k++)for(const r of by[k]){if(n>260)return;const need=r.n.length*6.6;if((r.b[2]-r.b[0]+r.b[3]-r.b[1])*S<need*.7)continue;
   let bs=null;for(const l of r.l)for(let i=0;i+3<l.length;i+=2){const ax=px(l[i]),ay=py(l[i+1]),bx=px(l[i+2]),b_=py(l[i+3]),mx=(ax+bx)/2,my=(ay+b_)/2;if(mx<30||mx>W-30||my<15||my>H-15)continue;const L=Math.hypot(bx-ax,b_-ay);if(!bs||L>bs[0])bs=[L,mx,my,Math.atan2(b_-ay,bx-ax)]}
@@ -69,7 +70,7 @@ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ps.set(e
 cv.addEventListener('pointermove',e=>{const p=pos(e);if(!ps.has(e.pointerId)){if(e.pointerType==='mouse'&&R.length){const z=nearT(...p,11),ep=z?null:nearE(...p,11),r=z||ep||pick(...p,7),t=$('tip');t.hidden=!r;cv.style.cursor=r?'pointer':'';if(r){t.textContent=z?`收费站 ${z.n}\n${z.e} ${T.h.find(h=>h.e===z.e).short}，${tp(z)}`:ep?EP.filter(q=>Math.hypot(q.x-ep.x,q.y-ep.y)*S<11).map(q=>`${q.e} ${T.h.find(h=>h.e===q.e).short} ${et(q)}`).join('\n'):r.n;t.style.left=Math.min(p[0]+14,W-t.offsetWidth-6)+'px';t.style.top=Math.max(4,p[1]-34)+'px'}}return}
  const o=ps.get(e.pointerId);ps.set(e.pointerId,p);moved+=Math.abs(p[0]-o[0])+Math.abs(p[1]-o[1]);const a=[...ps.values()];if(a.length===2){const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd)zoom(d/pd,(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2);pd=d;moved+=9}
  CX-=(p[0]-o[0])/S/a.length;CY+=(p[1]-o[1])/S/a.length;if(moved>5){cv.classList.add('drag');move()}});
-const up=e=>{if(!ps.delete(e.pointerId))return;pd=0;cv.classList.remove('drag');if(e.type==='pointerup'&&moved<6&&!ps.size&&R.length){const p=pos(e);if(tab==='toll'&&hw&&!sel){for(const z of plazas(hw))if(z.r==null&&Math.hypot(px(z.x)-p[0],py(z.y)-p[1])<22){setPlaza(z);return}}const z=nearT(...p,e.pointerType==='mouse'?12:20);if(z){if(z.k){net[z.k][0]=z.i;mine=true}const v=[S,CX,CY];open(z.e);[S,CX,CY]=[Math.max(v[0],.03),wx(100.7)+z.x,z.y];render();return}const ep=nearE(...p,e.pointerType==='mouse'?11:18);if(ep){open(ep.e);return}const r=pick(...p,e.pointerType==='mouse'?9:18);if(r)choose(r,false)}};
+const up=e=>{if(!ps.delete(e.pointerId))return;pd=0;cv.classList.remove('drag');if(e.type==='pointerup'&&moved<6&&!ps.size&&R.length){const p=pos(e);if(tab==='trip'&&tripTap(...p))return;if(tab==='toll'&&hw&&!sel){for(const z of plazas(hw))if(z.r==null&&Math.hypot(px(z.x)-p[0],py(z.y)-p[1])<22){setPlaza(z);return}}const z=nearT(...p,e.pointerType==='mouse'?12:20);if(z){if(z.k){net[z.k][0]=z.i;mine=true}const v=[S,CX,CY];open(z.e);[S,CX,CY]=[Math.max(v[0],.03),wx(100.7)+z.x,z.y];render();return}const ep=nearE(...p,e.pointerType==='mouse'?11:18);if(ep){open(ep.e);return}const r=pick(...p,e.pointerType==='mouse'?9:18);if(r)choose(r,false)}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>$('tip').hidden=true);
 cv.addEventListener('wheel',e=>{e.preventDefault();$('tip').hidden=true;zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),...pos(e))},{passive:false});
 cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k){CX+=k[0]*90/S;CY+=k[1]*90/S;move();e.preventDefault()}else if(e.key==='+'||e.key==='=')zoom(1.5);else if(e.key==='-')zoom(1/1.5)});
@@ -108,11 +109,11 @@ function tolls(){const o=new Map(),add=(e,n,r,x,y,k,i)=>{const id=Math.round(x)+
 // 起点、终点：贴到大道上最近的点
 let EP=[],showE=true;const EN=['起点','终点','支线尽头'];
 function ends(){return T.h.flatMap(h=>h.ends.map(([n,lo,la,t,out])=>{const X=wx(lo),Y=wy(la);let bx=X,by=Y,bd=1/0;for(const l of M.ex[h.e].l)for(let j=0;j<l.length;j+=2){const d=(l[j]-X)**2+(l[j+1]-Y)**2;if(d<bd){bd=d;bx=l[j];by=l[j+1]}}return{e:h.e,n,t,out,x:bx,y:by,gap:Math.sqrt(bd)}}))}
-const nearE=(x,y,t)=>{let b=null,d=t;if(showE&&!(hw&&!sel))for(const p of EP){const q=Math.hypot(px(p.x)-x,py(p.y)-y);if(q<d){d=q;b=p}}return b};
+const nearE=(x,y,t)=>{let b=null,d=t;if(showE&&!busy())for(const p of EP){const q=Math.hypot(px(p.x)-x,py(p.y)-y);if(q<d){d=q;b=p}}return b};
 const et=p=>EN[p.t]+'：'+(p.out?'往 ':'')+p.n;
 $('zend').onclick=e=>{showE=!showE;e.currentTarget.setAttribute('aria-pressed',showE);render()};
 const tp=p=>p.r.length?'RM'+p.r.map(v=>v.toFixed(2)).join(' / '):'按路程';
-const nearT=(x,y,t)=>{let b=null,d=t;if(showT&&!(hw&&!sel))for(const p of TP){const q=Math.hypot(px(p.x)-x,py(p.y)-y);if(q<d){d=q;b=p}}return b};
+const nearT=(x,y,t)=>{let b=null,d=t;if(showT&&!busy())for(const p of TP){const q=Math.hypot(px(p.x)-x,py(p.y)-y);if(q<d){d=q;b=p}}return b};
 $('ztol').onclick=e=>{showT=!showT;e.currentTarget.setAttribute('aria-pressed',showT);render()};
 const fare=(k,a,b)=>T.nets[k].f[Math.min(a,b)+'-'+Math.max(a,b)];
 const NN={plus:'PLUS 网络（E1、E2、E6 连在一起算）',skve:'SKVE 和 WCE 万津段（连在一起算）',wce:'WCE 巴生到 Assam Jawa',wcep:'WCE 霹雳段',lpt:'东海岸大道（加叻到瓜拉登嘉楼）',sde:'SDE',lekas:'LEKAS',ekve:'EKVE'};
@@ -131,9 +132,43 @@ function detail(){const h=hw,x=M.ex[h.e];$('hw').innerHTML=`<button id="back" ty
 function fares(){for(const k of hw.nets){const[a,b]=net[k],v=fare(k,a,b);$('fa-'+k).innerHTML=a===b?'<span>请选两个不同的收费站</span>':v==null?`<span>官网没有这两站的价钱${/Ipoh|Yong Peng/.test(T.nets[k].p[a][0]+T.nets[k].p[b][0])?'。Ipoh 和 Yong Peng 分北、南两站，换另一站试试':''}</span>`:(x=>`<span>第一类车，单程${x?'，推算':''}</span><b>${x?'约 ':''}${rm(v)}</b>`)((T.nets[k].a||[]).includes(Math.min(a,b)+'-'+Math.max(a,b)))}}
 let turn=1;function setPlaza(z){mine=true;net[z.k][turn]=z.i;turn=1-turn;for(const j of[0,1])$(`n-${z.k}-${j}`).value=net[z.k][j];fares();render()}
 
-function show(t){tab=t;for(const k of['road','toll']){$(k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}}
-$('t-road').onclick=()=>{show('road');render()};$('t-toll').onclick=()=>{sel=null;$('one').hidden=true;show('toll');if(!hw)hlist();render();try{history.replaceState(null,'','#'+(hw?hw.e.toLowerCase():'toll'))}catch{}};
-function route(){const h=location.hash.slice(1).toLowerCase();if(h==='toll'){hw=null;show('toll');hlist();render()}else if(/^e\d+$/.test(h))open(h.toUpperCase(),true)}
+function show(t){tab=t;for(const k of['road','toll','trip']){$(k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}}
+$('t-road').onclick=()=>{const t=tab==='trip';show('road');render();if(t)try{history.replaceState(null,'',location.pathname+location.search)}catch{}};$('t-trip').onclick=()=>{openTrip();tripHash()};$('t-toll').onclick=()=>{sel=null;$('one').hidden=true;show('toll');if(!hw)hlist();render();try{history.replaceState(null,'','#'+(hw?hw.e.toLowerCase():'toll'))}catch{}};
+function route(){const h=location.hash.slice(1).toLowerCase();if(/^trip\b/.test(h))openTrip(location.hash.slice(6));else if(h==='toll'){hw=null;show('toll');hlist();render()}else if(/^e\d+$/.test(h))open(h.toUpperCase(),true)}
+
+// ---------- 算过路费 ----------
+// 路网在 route.txt（约 2.5 MB），第一次打开这一页才载入；算法在 router.js
+let N=null,nl=null,tr=null,tw=-1;const tp2=[null,null],TI=['ta','tb'],busy=()=>tab==='trip'?!!tr:hw&&!sel;
+const ALIAS={kl:'kuala lumpur',jb:'johor bahru',pj:'petaling jaya',kk:'kota kinabalu',kb:'kota bharu',kt:'kuala terengganu',penang:'penang',pg:'penang',bkh:'bukit kayu hitam',melaka:'melaka',malacca:'malacca'};
+const tripLoad=()=>nl||(nl=fetch('./route.txt').then(r=>{if(!r.ok)throw Error('route.txt');return r.text()}).then(x=>{N=Trip.load(x,T);for(const p of N.places)p.k=' '+norm(p.name)+' '}).catch(e=>{nl=null;throw e}));
+const pname=p=>p.name+(p.zh&&!p.name.includes(p.zh)?` ${p.zh}`:'');
+function hunt(q){let w=norm(q);w=ALIAS[w]||w;if(!w)return N.places.filter(p=>p.r===0).slice(0,40);const f=' '+w,out=[];for(const p of N.places){const s=p.k===f+' '?0:p.k.startsWith(f)||p.zh.startsWith(q.trim())?1:p.k.includes(f)?2:p.zh.includes(q.trim())?2:w.split(' ').every(x=>p.k.includes(' '+x))?3:-1;if(s>=0)out.push([s*1.5+p.r,p])}return out.sort((a,b)=>a[0]-b[0]||a[1].i-b[1].i).slice(0,40).map(x=>x[1])}
+async function openTrip(h){sel=null;$('one').hidden=true;show('trip');if(!N){$('tout').innerHTML='<p>正在载入路网…</p>';try{await tripLoad()}catch(e){console.error(e);$('tout').innerHTML='<p>路网载入失败，请再点一次「算过路费」。</p>';return}}
+ if(tab!=='trip')return;if(h){const q=h.split(';').map(x=>{const[a,b,...n]=x.split(',');return isFinite(a)&&isFinite(b)&&b?{x:wx(+a),y:wy(+b),name:decodeURIComponent(n.join(','))||'地图上的点',zh:''}:null});if(q[0]&&q[1]){tp2[0]=q[0];tp2[1]=q[1]}}trip(!!h||!tr)}
+function tripHash(){const f=p=>`${(p.x/5e4+100.7).toFixed(4)},${(p.y/5e4+2.5).toFixed(4)},${encodeURIComponent(pname(p))}`;try{history.replaceState(null,'','#trip'+(tp2[0]&&tp2[1]?'='+tp2.map(f).join(';'):''))}catch{}}
+const shortE=e=>{const h=T.h.find(h=>h.e===e);return h?`${e} ${h.short}`:e},money=t=>t.rm==null?'没有价钱':(t.about?'约 ':'')+rm(t.rm);
+function trip(zoomTo){tr=null;TI.forEach((k,j)=>{if(tp2[j])$(k).value=pname(tp2[j])});const[a,b]=tp2,o=$('tout');
+ if(!a||!b){tw=a?1:0;o.innerHTML=`<p>选两个地点，就会算出走哪条路、经过哪些收费站、一共多少钱。也可以直接点地图选${a?'终点':'起点'}。</p>`;render();return}tw=-1;
+ const r=Trip.find(N,a,b);if(r.err){o.innerHTML=`<p class="note">${r.err==='apart'?'这两个地方没有公路相连，要过海或出国，算不出来。':'找不到能走的路。换个附近的地点试试。'}</p>`;render();return}
+ tr=r;const far=[[a,r.A],[b,r.B]].filter(([,s])=>s.gap>3000).map(([p,s])=>`${esc(pname(p))} 离最近的主要道路约 ${(s.gap/1000).toFixed(0)} 公里`);
+ o.innerHTML=`<div class="fare"><span>第一类车，单程${r.miss?'，有一段没有价钱':r.about?'，部分推算':''}</span><b>${r.miss?'至少 ':r.about?'约 ':''}${rm(r.rm)}</b></div><p>约 ${Math.max(1,Math.round(r.m/1000)).toLocaleString()} 公里${r.hw.length?'，走 '+r.hw.join('、'):''}。${r.items.length?'':'这条路不用给过路费。'}</p>`+
+ (r.items.length?'<h3>在哪里付</h3>'+r.items.map(t=>`<div class="pl"><span>${esc(t.from.name)}${t.from.net?` → ${t.to?esc(t.to.name):'？'}`:''}<small>${t.from.net?esc(NN[t.from.net].split('（')[0])+'，按进出口算':esc(shortE(t.from.e))}</small></span><b>${money(t)}</b></div>`).join(''):'')+
+ (far.length?`<p class="note">${far.join('；')}，那一段没有算进路程。</p>`:'')+`<p class="note">路线是这个网页挑的较快走法，没有看塞车；换一条路，价钱会不同。城市里短程差别最大，出发前请对一对导航走的是哪几个收费站。收费是 2026 年 12 月查的平时价钱，以收费站显示为准。</p>`;
+ if(zoomTo)fitTrip();else render()}
+function fitTrip(){const l=tr.line.length>2?tr.line:[tp2[0].x,tp2[0].y,tp2[1].x,tp2[1].y];fit(box([l]),.3,70)}
+const setTrip=(j,p)=>{tp2[j]=p;trip(tp2[0]&&tp2[1]);tripHash()};
+function tripLabels(c,plate){if(!N)return;const Z=[['起点',tp2[0]],['终点',tp2[1]]];for(const[t,p]of Z)if(p){const x=px(p.x),y=py(p.y);if(x>-60&&x<W+60&&y>-20&&y<H+20){sqr(c,x,y);plate(x,y>H-34?y-22:y+22,t,'#111','#fff',true)}}
+ if(tr)for(const t of tr.items)for(const[p,s]of t.from.net?[[t.from,'进 '+t.from.name],[t.to,t.to&&`出 ${t.to.name} ${money(t)}`]]:[[t.from,`${t.from.name} ${money(t)}`]])if(p){const x=px(p.x),y=py(p.y);if(x>-60&&x<W+60&&y>0&&y<H){c.fillStyle='#e4002b';c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(x,y,6,0,7);c.fill();c.stroke();plate(x,y-19,s,css.green,'#fff')}}}
+// 点地图：还缺起点或终点时，用点到的位置
+function tripTap(x,y){if(!N)return true;if(tw<0)return true;const X=CX+(x-W/2)/S,Y=CY-(y-H/2)/S;let b=null,bd=5e3;for(const p of N.places){const d=Math.hypot(p.x-X,p.y-Y)*(p.r>3?1.5:1);if(d<bd){bd=d;b=p}}setTrip(tw,{x:X,y:Y,name:b?pname(b)+' 附近':'地图上的点',zh:''});return true}
+TI.forEach((k,j)=>{const i=$(k),l=$(k+'l');let L=[],at=-1;
+ const close=()=>{l.hidden=true;i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant')},mark=n=>{at=n;[...l.children].forEach((e,q)=>{e.setAttribute('aria-selected',q===n);if(q===n){e.scrollIntoView({block:'nearest'});i.setAttribute('aria-activedescendant',e.id)}})};
+ const list=q=>{if(!N)return;L=hunt(q);l.innerHTML=L.map((p,n)=>`<li role="option" id="${k}o${n}" data-n="${n}" aria-selected="false">${esc(pname(p))}<span>${sname(p.s)}</span></li>`).join('')||'<li class="no" role="option" aria-disabled="true" aria-selected="false">没有找到。试试马来文名字，或直接点地图。</li>';l.hidden=false;l.scrollTop=0;i.setAttribute('aria-expanded','true');at=-1;if(q&&L.length)mark(0)};
+ const take=n=>{const p=L[n];close();if(p){setTrip(j,p);if(!tp2[1-j])$(TI[1-j]).focus();else i.blur()}};
+ i.onfocus=()=>{tw=j;i.select();list(tp2[j]?'':i.value)};i.oninput=()=>list(i.value);i.onblur=()=>{close();if(tp2[j])i.value=pname(tp2[j])};
+ i.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(l.hidden)list(i.value);else if(L.length)mark((at+(e.key==='ArrowDown'?1:-1)+L.length)%L.length)}else if(e.key==='Enter'){e.preventDefault();if(!l.hidden&&at>=0)take(at)}else if(e.key==='Escape')close()};
+ l.onpointerdown=e=>e.preventDefault();l.onclick=e=>{const q=e.target.closest('[data-n]');if(q)take(+q.dataset.n)}});
+$('tf').onsubmit=e=>e.preventDefault();$('tsw').onclick=()=>{if(!N)return;tp2.reverse();TI.forEach(k=>$(k).value='');trip(true);tripHash()};$('tcl').onclick=()=>{if(!N)return;tp2[0]=tp2[1]=null;TI.forEach(k=>$(k).value='');trip();tripHash();$('ta').focus()};
 
 async function start(saved){show('road');colors();
  const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r});

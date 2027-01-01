@@ -1,6 +1,6 @@
 # 资料和代码的来源、授权
 
-`public/` 里由 OpenStreetMap 和 Overture Maps 整理出来的地图资料（`names.txt`、`map.json`、`t/`），以 [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
+`public/` 里由 OpenStreetMap 和 Overture Maps 整理出来的地图资料（`names.txt`、`map.json`、`t/`、`route.txt`），以 [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
 
 ## 资料
 

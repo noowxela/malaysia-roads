@@ -11,12 +11,17 @@
 <div id="tip" hidden></div><p id="load" role="status">正在载入道路… <span id="pct"></span></p></main>
 <aside id="panel">
 <header><h1>马来西亚路名</h1><p id="sum">全马的路和大道，还有车子的过路费</p>
-<nav role="tablist"><button id="t-road" role="tab" type="button">路名</button><button id="t-toll" role="tab" type="button">大道和收费</button></nav></header>
+<nav role="tablist"><button id="t-road" role="tab" type="button">路名</button><button id="t-toll" role="tab" type="button">大道和收费</button><button id="t-trip" role="tab" type="button">算过路费</button></nav></header>
 <section id="road" role="tabpanel" aria-labelledby="t-road">
 <form id="f" role="search"><input id="q" type="search" placeholder="搜路名、花园或地区，例如 Jalan Meru" aria-label="搜路名" autocomplete="off" spellcheck="false">
 <div class="row"><select id="fw" aria-label="州属"><option value="">全马</option></select><select id="fd" aria-label="县" disabled><option value="">全部县</option></select><select id="ft" aria-label="种类"><option value="">全部种类</option></select><select id="fs" aria-label="排序"><option value="az">按字母</option><option value="km">最长的先</option></select></div></form>
 <div id="one" hidden aria-live="polite"></div><p id="cnt"></p><ul id="list"></ul><button id="more" type="button" hidden>再看 100 条</button></section>
 <section id="toll" role="tabpanel" aria-labelledby="t-toll" hidden><div id="hw"></div></section>
+<section id="trip" role="tabpanel" aria-labelledby="t-trip" hidden>
+<form id="tf"><div class="pt"><label for="ta">从哪里</label><input id="ta" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tal" placeholder="例如 Kuala Lumpur 或 吉隆坡" autocomplete="off" spellcheck="false"><ul id="tal" role="listbox" aria-label="出发地点" hidden></ul></div>
+<div class="pt"><label for="tb">到哪里</label><input id="tb" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tbl" placeholder="例如 George Town 或 槟城" autocomplete="off" spellcheck="false"><ul id="tbl" role="listbox" aria-label="到达地点" hidden></ul></div>
+<div class="act2"><button id="tsw" type="button">对调，算回程</button><button id="tcl" type="button">清掉重选</button></div></form>
+<div id="tout" aria-live="polite"></div></section>
 <footer><p>道路来自 OpenStreetMap（Overture Maps 2026-12-16 版），© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL）。地图上没人登记名字的路不在里面，新花园可能会漏。</p></footer>
 </aside>
-<script src="./app.js"></script></body></html>
+<script src="./router.js"></script><script src="./app.js"></script></body></html>

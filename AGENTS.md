@@ -11,7 +11,7 @@ Static site, no build. Deploy only `public/`, following [DEPLOY.md](DEPLOY.md), 
 
 ## Verification and rules
 
-After changing `public/`, prove the page still works with [`.cursor/skills/verify-malaysia-roads/SKILL.md`](.cursor/skills/verify-malaysia-roads/SKILL.md). Before pushing, run `node scripts/check-static.mjs`; CI runs the same command.
+After changing `public/`, prove the page still works with [`.cursor/skills/verify-malaysia-roads/SKILL.md`](.cursor/skills/verify-malaysia-roads/SKILL.md). Before pushing, run `node scripts/check-static.mjs` and `node scripts/check-trips.mjs`; CI runs the same commands.
 
 | Rule | Enforced by |
 | --- | --- |
@@ -20,5 +20,7 @@ After changing `public/`, prove the page still works with [`.cursor/skills/verif
 | Every `.json` under `public/` is valid JSON | `scripts/check-static.mjs` (CI `ci.yml`) |
 | `public/index.html` and `public/404.html` exist | `scripts/check-static.mjs` (CI `ci.yml`) |
 | `public/names.txt` and `public/t/` are updated together; chunk files `t/0.txt…` have no gaps | `scripts/check-static.mjs` |
+| Known trips give the right tolls (`public/router.js`, `route.txt`, `toll.json`) | `scripts/check-trips.mjs` (CI `ci.yml`) |
+| Plaza order in `public/toll.json` stays as it is; `route.txt` refers to plazas by position | review only |
 | Do not minify, reformat, rename or regenerate files under `public/` | review only (needs judgment about generated data) |
 | Keep the data-source text in the page and `DATA-LICENSES.md` | review only |

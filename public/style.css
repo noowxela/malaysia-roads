@@ -11,7 +11,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Ping
 header{background:var(--blue);color:#fff;padding:22px 20px 0}
 h1{margin:0;font-size:34px;line-height:1.05;font-weight:800}
 header p{margin:8px 0 16px;font-size:15px;color:#dce9f9}
-nav{display:flex;gap:4px}nav button{flex:1;background:none;color:#fff;border:0;border-radius:6px 6px 0 0;font-weight:600}
+nav{display:flex;gap:4px}nav button{flex:1;padding-inline:6px;background:none;color:#fff;border:0;border-radius:6px 6px 0 0;font-weight:600}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 button,select,input{font:inherit;min-height:44px;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 14px}
@@ -47,6 +47,10 @@ footer{padding:4px 20px 24px;color:var(--dim);font-size:13px}
 #ztol[aria-pressed=false]{color:var(--dim)}#ztol[aria-pressed=false] i{background:none}
 #tip{white-space:pre-line;position:absolute;pointer-events:none;background:var(--blue);color:#fff;font-weight:600;font-size:14px;padding:4px 9px;border-radius:5px;max-width:260px;z-index:2;box-shadow:0 0 0 1.5px #fff}
 #load{position:absolute;left:14px;bottom:14px;margin:0;background:var(--bg);padding:8px 14px;border-radius:6px}
+.pt{position:relative;margin-bottom:12px}.pt label{display:block;font-size:14px;color:var(--dim);margin-bottom:2px}
+.pt ul{position:absolute;z-index:4;inset-inline:0;top:100%;margin-top:4px;background:var(--bg);border:1px solid var(--edge);border-radius:6px;max-height:min(330px,45vh);overflow-y:auto;box-shadow:0 8px 24px #0003}
+.pt li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-height:44px;padding:6px 12px;cursor:pointer;overflow-wrap:anywhere}.pt li+li{border-top:1px solid var(--line)}.pt li span{color:var(--dim);font-size:14px}.pt li[aria-selected=true],.pt li:hover{background:var(--sel)}.pt li.no{cursor:default;background:none}
+.act2{display:flex;flex-wrap:wrap;gap:8px}.act2 button{flex:1}#tout p{font-size:15px}#tout .pl small{display:block;margin:0}#tout .fare+p{margin-top:12px}
 @media(max-width:760px){body{display:block;overflow:auto}#map{height:44vh;height:44dvh;position:sticky;top:0;z-index:3}#panel{height:auto;border:0;overflow:visible}header{padding-top:16px}h1{font-size:32px}#zoom{top:8px;right:8px}#ztol{top:8px;left:8px}#zend{top:58px;left:8px}}
 select:disabled{color:var(--dim);opacity:1}
 #hw .sign+.note,#hw .pl+.note,#hw .calc+.note{margin-top:14px}

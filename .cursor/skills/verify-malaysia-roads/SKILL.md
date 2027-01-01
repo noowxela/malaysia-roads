@@ -55,10 +55,11 @@ Stable handles in this app:
 
 | Handle | What it is |
 | --- | --- |
-| `#t-road` / `#t-toll` | tabs `路名` / `大道和收费` (`role=tab`, `aria-selected`) |
+| `#t-road` / `#t-toll` / `#t-trip` | tabs `路名` / `大道和收费` / `算过路费` (`role=tab`, `aria-selected`) |
 | `#q` | search `搜路名` |
 | `#fw` / `#fd` | `州属` / `县` selects (`#fd` disabled until a state is chosen) |
 | `#ft` / `#fs` | `种类` / `排序` selects |
+| `#ta` / `#tb` / `#tsw` / `#tcl` | trip start, trip end, swap, clear; the result is in `#tout` |
 | `#more` | load more results |
 | `#zin` / `#zout` / `#zall` | `放大` / `缩小` / `全马` |
 | `#ztol` / `#zend` | `收费站` / `起点终点` toggles (`aria-pressed`) |
